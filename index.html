@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Saya - Dark Mode Terang</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    header {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(26,26,26,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background 0.3s;
+    }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #00d4ff; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-links a:hover {
+      background: rgba(0,212,255,0.1);
+      color: #00d4ff;
+    }
+
+    /* Hero Section */
+    #hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+    #vanta-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #00d4ff;
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: linear-gradient(45deg, #00d4ff, #0099cc);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn:hover::before { left: 100%; }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+    }
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 10px rgba(0, 212, 255, 0.2);
+    }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #00d4ff;
+    }
+    #about { background: #2d2d2d; }
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-img {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(45deg, #00d4ff, #0099cc);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #1a1a1a;
+    }
+    #projects { background: #1a1a1a; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: #2d2d2d;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+    }
+    #contact { background: #2d2d2d; text-align: center; }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input, textarea {
+      padding: 1rem;
+      background: #1a1a1a;
+      border: 1px solid #00d4ff;
+      border-radius: 5px;
+      color: #ffffff;
+    }
+    footer {
+      background: #1a1a1a;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #00d4ff;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-content h1 { font-size: 2rem; }
+      .about-content { grid-template-columns: 1fr; }
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Portofolio</div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero" data-aos="fade-up">
+    <div id="vanta-bg"></div>
+    <div class="hero-content">
+      <h1>Halo, Saya Billy</h1>
+      <p>Saya Merupakan Seorang Mahasiswa Teknik Informatika, UNIVERSITAS WIDYATAMA BANDUNG, Selamat Datang Di Portofolio Saya!</p>
+      <a href="#about" class="btn">Pelajari Lebih Lanjut</a>
+    </div>
+  </section>
+
+  <section id="about" data-aos="fade-up">
+    <h2 data-aos="zoom-in">Tentang Saya</h2>
+    <div class="about-content" data-aos="fade-right">
+      <div class="about-img">👨‍💻</div>
+      <div>
+        <p>Saya seorang Web Developer dengan pengalaman di HTML, CSS, dan JavaScript. Fokus pada desain modern dan pengalaman pengguna yang smooth.</p>
+        <p>Skill: HTML5, CSS3, JavaScript, React, Node.js.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" data-aos="fade-up">
+    <h2 data-aos="zoom-in">Proyek Saya</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <div style="background:#00d4ff;height:200px;border-radius:5px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:#1a1a1a;">Project 1 Image</div>
+        <h3>Project 1</h3>
+        <p>Deskripsi singkat proyek pertama saya. Sangat keren!</p>
+        <a href="#" class="btn" style="margin-top:1rem;">Lihat Detail</a>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <div style="background:#00d4ff;height:200px;border-radius:5px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:#1a1a1a;">Project 2 Image</div>
+        <h3>Project 2</h3>
+        <p>Proyek kedua dengan fitur animasi scroll yang menakjubkan.</p>
+        <a href="#" class="btn" style="margin-top:1rem;">Lihat Detail</a>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+        <div style="background:#00d4ff;height:200px;border-radius:5px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:#1a1a1a;">Project 3 Image</div>
+        <h3>Project 3</h3>
+        <p>Proyek terbaru saya, full dark mode dengan efek terang.</p>
+        <a href="#" class="btn" style="margin-top:1rem;">Lihat Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-aos="fade-up">
+    <h2 data-aos="zoom-in">Hubungi Saya</h2>
+    <form data-aos="fade-up" data-aos-delay="100">
+      <input type="text" placeholder="Nama Anda" required>
+      <input type="email" placeholder="Email Anda" required>
+      <textarea rows="5" placeholder="Pesan Anda" required></textarea>
+      <button type="submit" class="btn">Kirim Pesan</button>
+    </form>
+  </section>
+
+  <footer data-aos="fade-up">
+    <p>&copy; 2025 Portofolio Billy. Dibuat dengan ❤️ dan CSS.</p>
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Three.js & Vanta.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true, offset: 100 });
+
+    // Efek Vanta di Hero
+    VANTA.NET({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x00d4ff,
+      backgroundColor: 0x1a1a1a,
+      points: 12.00,
+      maxDistance: 20.00,
+      spacing: 18.00
+    });
+
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Pesan terkirim! (Ini placeholder, integrasikan dengan backend jika perlu)');
+    });
+  </script>
+</body>
+</html>
